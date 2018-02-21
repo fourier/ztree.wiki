@@ -29,7 +29,7 @@ Based on use-package page: https://github.com/jwiegley/use-package
               ("p" . previous-line)))
 ```
 ### Binding a function
-The `ztree-toggle-show-number-of-children` function will allow the user to turn on or off (by hitting `/`) the number of directory entries. With this method, the function can be called by hitting `/` from both ztree-dir and ztree-diff module.
+The `ztree-toggle-show-number-of-children` function will allow the user to turn on or off the number of directory entries. With this method, the function can be called by hitting `/` from both ztree-dir and ztree-diff module.
 ```elisp
 (use-package ztree-view
   :bind (:map ztree-mode-map
