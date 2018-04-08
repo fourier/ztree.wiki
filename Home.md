@@ -43,3 +43,17 @@ The `ztree-toggle-show-number-of-children` function will allow the user to turn 
           (not ztree-show-number-of-children))
     (ztree-refresh-buffer)))
 ```
+
+## Open ztree-dir for current file
+It is convenient sometimes to have a look at other files in the same directory as the current file is. It is convenient to bind this operation to some key, i.e. F9:
+```elisp
+(require 'subr-x)
+(defun open-ztree-for-current-buffer ()
+  "Open ztree in the directory of the current buffer"
+  (interactive)
+  (when-let ((current-file (buffer-file-name (current-buffer)))
+             (dir (file-name-directory current-file)))
+    (ztree-dir dir)))
+
+(global-set-key [f9] 'open-ztree-for-current-buffer)
+```
